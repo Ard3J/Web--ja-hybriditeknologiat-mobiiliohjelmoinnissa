@@ -1,14 +1,37 @@
-import { View, Text, StyleSheet } from "react-native"
+import { View, Text, StyleSheet, TouchableOpacity } from "react-native"
 import { Task } from "../types/Task"
 
 interface TodoRowProps {
-  item: Task
+  item: Task,
+  deleteTodo: (id: number) => Promise<void>,
+  toggleTodo: (id: number, completed: number) => Promise<void>
 }
 
-export default function Row({item}: TodoRowProps) {
+export default function Row({item, deleteTodo, toggleTodo}: TodoRowProps) {
   return (
     <View style = {styles.todoRow}>
       <Text style = {styles.todoText}>{item.text}</Text>
+      <TouchableOpacity
+        style={{ flex: 1 }}
+        onPress={() => toggleTodo(item.id, item.completed)}
+        accessibilityRole="button"
+        accessibilityLabel={item.completed
+          ? `Mark ${item.text} as incomplete`
+          : `Mark ${item.text} as completed`}
+      >
+        <Text style={[
+          styles.todoText,
+          item.completed && styles.completedText
+        ]}>
+          {item.text}
+        </Text>
+      </TouchableOpacity>
+      <TouchableOpacity
+        style={styles.deleteButton}
+        onPress={() => deleteTodo(item.id)}
+      >
+        <Text style={styles.deleteButtonText}>Delete</Text>
+      </TouchableOpacity>
     </View>
   )
 }
@@ -28,5 +51,21 @@ const styles = StyleSheet.create({
   todoText: {
     flex: 1,
     color: '#000'
+  },
+  completedText: {
+    flex: 1,
+    textDecorationLine: 'line-through',
+    color: '#999',
+  },
+  deleteButton:
+  {
+    backgroundColor: '#FF3B30',
+    paddingHorizontal: 15,
+    paddingVertical: 8,
+    borderRadius: 6,
+  },
+  deleteButtonText: {
+    color: 'white',
+    fontWeight: '600',
   },
 });
