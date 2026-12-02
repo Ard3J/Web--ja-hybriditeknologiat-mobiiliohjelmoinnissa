@@ -1,5 +1,5 @@
 export interface ClockState {
-  isRunning: Boolean
+  isRunning: boolean
   time: number
 }
 
